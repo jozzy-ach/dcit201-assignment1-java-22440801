@@ -80,6 +80,38 @@ error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() i
 
 The `getRegistrationNumber()` method is declared `public final` in `Vehicle`, so subclasses cannot override or replace it. This protects the final registration-number behavior and allows the subclasses to inherit it directly.
 
+## Question 3: Polymorphism
+
+### Run
+
+```powershell
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+
+```text
+STF001 | Ama Mensah | Salaried | Pay: GHS 3500.00
+STF002 | Kojo Boateng | Hourly | Pay: GHS 5250.00
+STF003 | Akua Owusu | Commission | Pay: GHS 3100.00
+STF004 | Yaw Asare | Intern | Pay: GHS 1200.00
+Total payroll: GHS 13050.00
+10% bonus for Kojo: GHS 525.00
+15% bonus for Kojo: GHS 787.50
+Ama Mensah receives a fixed amount.
+Kojo Boateng worked 170.0 hours.
+Akua Owusu sold GHS 12000.00.
+Yaw Asare receives a fixed amount.
+```
+
+### Polymorphism explanation
+
+Compile-time polymorphism appears in `Payroll` as method overloading: `calculateBonus(Employee e)` and `calculateBonus(Employee e, double percent)` have the same name but different parameter lists.
+
+Run-time polymorphism appears where an `Employee[]` contains subclass objects. Each call to `calculatePay()` or `getRole()` is dispatched to the most specific override in the object's actual class, even though the array and each loop variable are typed as `Employee`. This is why `toString()` prints the correct role and pay for salaried, hourly, commission and intern objects. The `instanceof` pattern matching in `Payroll.describe()` also reveals the actual employee type to provide subtype-specific information.
+
 ## AI tool statement
 
-GitHub Copilot was used to generate and review the Java code and README for Questions 1 and 2. I am responsible for checking that the code, comments and output match the assignment.
+GitHub Copilot was used to generate and review the Java code and README for Questions 1, 2 and 3. I am responsible for checking that the code, comments and output match the assignment.
