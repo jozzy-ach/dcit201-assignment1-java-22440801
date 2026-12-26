@@ -112,6 +112,49 @@ Compile-time polymorphism appears in `Payroll` as method overloading: `calculate
 
 Run-time polymorphism appears where an `Employee[]` contains subclass objects. Each call to `calculatePay()` or `getRole()` is dispatched to the most specific override in the object's actual class, even though the array and each loop variable are typed as `Employee`. This is why `toString()` prints the correct role and pay for salaried, hourly, commission and intern objects. The `instanceof` pattern matching in `Payroll.describe()` also reveals the actual employee type to provide subtype-specific information.
 
+## Question 4: Abstraction
+
+### Run
+
+```powershell
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+
+```text
+SMS to 0241234567: Lecture starts at 9 AM. | Cost: GHS 0.05
+Email to ama@example.com: Submit the report today. | Cost: GHS 0.00
+Push to tok_device1234: New campus notice. | Cost: GHS 0.00
+FAILED: Invalid recipient for SMS
+SMS to 0507654321: This is a long SMS message con... | Cost: GHS 0.10
+Total cost: GHS 0.15
+Scheduled SMS to 0241234567 at 2026-12-27 08:30
+Scheduled Email to ama@example.com at 2026-12-27 08:30
+Scheduled SMS to 0507654321 at 2026-12-27 08:30
+```
+
+### Abstract class instantiation attempt
+
+Trying to instantiate `Notification` directly in `main`:
+
+```java
+new Notification("0241234567", "Hello");
+```
+
+produces this compiler error:
+
+```text
+AbstractNotificationTest.java:3: error: Notification is abstract; cannot be instantiated
+        new Notification("0241234567", "Hello");
+        ^
+1 error
+```
+
+`Notification` is an abstract class because it represents a general notification and defines a shared send workflow and fields, while still requiring subclasses to implement channel-specific behavior. `Schedulable` is an interface because scheduling is an optional capability: SMS and email implement it, while push notification does not.
+
 ## AI tool statement
 
-GitHub Copilot was used to generate and review the Java code and README for Questions 1, 2 and 3. I am responsible for checking that the code, comments and output match the assignment.
+GitHub Copilot was used to generate and review the Java code and README for Questions 1, 2, 3 and 4. I am responsible for checking that the code, comments and output match the assignment.
