@@ -37,6 +37,49 @@ The `MoMoWallet` class has no `setBalance()` and no `getPin()` because the balan
 
 If `balance` were public, any other class could assign an invalid value, including a negative balance or an arbitrary amount. It could bypass the balance check, PIN verification and daily limit, corrupt transaction records, and make wallet behavior unsafe and difficult to audit.
 
+## Question 2: Inheritance
+
+### Run
+
+```powershell
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+
+```text
+Reg: GR-1234-24 | Capacity: 15 | Route: Circle-Madina | Fare for 20 km: GHS 18.50
+Reg: GR-5678-25 | Capacity: 4 | A/C: Yes | Fare for 20 km: GHS 45.60
+Reg: GT-4321-26 | Capacity: 45 | Company: STC | Fare for 20 km: GHS 130.00
+Reg: GT-8765-27 | Capacity: 50 | Company: VIP Express | Wi-Fi: Yes | Fare for 20 km: GHS 225.00
+```
+
+### Class hierarchy
+
+```text
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### Final method override attempt
+
+Trying to override `getRegistrationNumber()` in `Taxi` produces the following compiler error:
+
+```text
+error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+  public String getRegistrationNumber() {
+                ^
+  overridden method is final
+1 error
+```
+
+The `getRegistrationNumber()` method is declared `public final` in `Vehicle`, so subclasses cannot override or replace it. This protects the final registration-number behavior and allows the subclasses to inherit it directly.
+
 ## AI tool statement
 
-GitHub Copilot was used to generate and review the Java code and README for this question. I am responsible for checking that the code, comments and output match the assignment.
+GitHub Copilot was used to generate and review the Java code and README for Questions 1 and 2. I am responsible for checking that the code, comments and output match the assignment.
